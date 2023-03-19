@@ -3,7 +3,7 @@ import { StyleSheet, Text, TextInput, View,Pressable, TouchableOpacity } from 'r
 import { Formik } from 'formik'
 import * as Yup from 'yup'
 import Validator from 'email-validator'
-const LoginForm = () => {
+const LoginForm = ({navigation}) => {
 const loginFormSchema = Yup.object().shape({
     email:Yup.string().email().required('An email is required'), password: Yup.string().required().min(6, 'Your password has to have at least 6 characters')
 })
@@ -67,7 +67,8 @@ const loginFormSchema = Yup.object().shape({
       </Pressable>
       <View style={styles.signupContainer}>
       <Text>Don't have an account? </Text>
-      <TouchableOpacity>
+      <TouchableOpacity 
+      onPress={() => navigation.push('SignupScreen')}>
         <Text style={{color: '#6BB0F5'}}>Sign Up</Text>
       </TouchableOpacity>
       </View>
@@ -77,7 +78,6 @@ const loginFormSchema = Yup.object().shape({
     </View>
   )
 }
-
 const styles = StyleSheet.create({
    wrapper:{
     marginTop: 80,
@@ -107,7 +107,5 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     marginTop: 50 
    }
-
 })
-
 export default LoginForm
